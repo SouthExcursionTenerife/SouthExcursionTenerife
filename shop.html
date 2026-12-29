@@ -4,15 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SouthExcursionTnf — Escursioni a Tenerife Sud</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg-dark: #071926;
-            --surface: rgba(7, 20, 32, 0.58);
-            --surface-strong: rgba(7, 20, 32, 0.78);
-            --border: rgba(255, 255, 255, 0.22);
+            --bg-dark: #06141f;
+            --surface: rgba(7, 22, 35, 0.72);
+            --surface-strong: rgba(7, 22, 35, 0.88);
+            --border: rgba(255, 255, 255, 0.2);
             --text: #ffffff;
-            --muted: rgba(255, 255, 255, 0.85);
+            --muted: rgba(255, 255, 255, 0.84);
             --accent: #f59e0b;
             --accent-2: #ea580c;
             --gold: #fde68a;
@@ -38,14 +37,13 @@
             padding-bottom: 92px;
         }
 
-        /* SFONDO FISSO CON FALLBACK TRAMONTO/TROPICALE */
         .bg-photo {
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(circle at 80% 15%, rgba(251, 146, 60, 0.55), transparent 50%),
-                radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.45), transparent 55%),
-                linear-gradient(160deg, #0b2c3d 0%, #164e63 45%, #7c2d12 100%);
+                radial-gradient(circle at 82% 14%, rgba(251, 146, 60, 0.55), transparent 50%),
+                radial-gradient(circle at 18% 85%, rgba(14, 165, 233, 0.42), transparent 55%),
+                linear-gradient(160deg, #0b2c3d 0%, #155e75 48%, #7c2d12 100%);
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -58,22 +56,21 @@
             inset: 0;
             background: linear-gradient(
                 to bottom,
-                rgba(5, 15, 24, 0.22) 0%,
-                rgba(5, 15, 24, 0.42) 55%,
-                rgba(5, 15, 24, 0.68) 100%
+                rgba(5, 15, 24, 0.34) 0%,
+                rgba(5, 15, 24, 0.56) 55%,
+                rgba(5, 15, 24, 0.78) 100%
             );
             pointer-events: none;
             z-index: 1;
         }
 
-        /* TOPBAR */
         .topbar {
             position: sticky;
             top: 0;
             z-index: 50;
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            background: rgba(5, 15, 24, 0.52);
+            background: rgba(5, 15, 24, 0.68);
             border-bottom: 1px solid var(--border);
         }
 
@@ -111,7 +108,6 @@
         .brand-title {
             font-size: 15px;
             font-weight: 800;
-            letter-spacing: 0.3px;
             line-height: 1.1;
         }
 
@@ -175,12 +171,10 @@
             background: #fff;
         }
 
-        /* DRAWER */
         .drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(4px);
+            background: rgba(0, 0, 0, 0.62);
             z-index: 90;
             opacity: 0;
             pointer-events: none;
@@ -199,8 +193,7 @@
             width: 280px;
             max-width: 85vw;
             height: 100vh;
-            background: rgba(6, 18, 28, 0.96);
-            backdrop-filter: blur(18px);
+            background: rgba(6, 18, 28, 0.97);
             border-left: 1px solid var(--border);
             z-index: 100;
             padding: 22px 18px;
@@ -248,51 +241,44 @@
             justify-content: space-between;
         }
 
-        /* MAIN */
         .page {
             position: relative;
             z-index: 2;
             max-width: 1020px;
             margin: 0 auto;
-            padding: 26px 16px 36px;
+            padding: 22px 16px 36px;
         }
 
         .hero {
-            padding: 32px 24px 28px;
-            border-radius: 26px;
-            background: rgba(5, 15, 24, 0.48);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            padding: 28px 22px;
+            border-radius: 24px;
+            background: var(--surface);
             border: 1px solid var(--border);
             margin-bottom: 18px;
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
         }
 
         .hero-tag {
             display: inline-block;
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
             color: var(--gold);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .hero h1 {
-            font-size: clamp(28px, 5.2vw, 44px);
+            font-size: clamp(26px, 5vw, 40px);
             font-weight: 900;
-            line-height: 1.08;
-            letter-spacing: -0.4px;
-            margin-bottom: 12px;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            line-height: 1.1;
+            margin-bottom: 10px;
         }
 
         .hero p {
-            font-size: 15px;
-            line-height: 1.6;
+            font-size: 14.5px;
+            line-height: 1.55;
             color: var(--muted);
-            max-width: 640px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .hero-actions {
@@ -309,12 +295,11 @@
             font-weight: 800;
             padding: 12px 18px;
             border-radius: 14px;
-            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.35);
         }
 
         .btn-secondary {
             text-decoration: none;
-            background: rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.14);
             border: 1px solid var(--border);
             color: #fff;
             font-size: 14px;
@@ -323,46 +308,16 @@
             border-radius: 14px;
         }
 
-        .trust-bar {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 34px;
-        }
-
-        .trust-item {
-            background: var(--surface);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 14px 10px;
-            text-align: center;
-        }
-
-        .trust-item strong {
-            display: block;
-            font-size: 14px;
-            color: var(--gold);
-            margin-bottom: 2px;
-        }
-
-        .trust-item span {
-            font-size: 11.5px;
-            color: var(--muted);
-        }
-
         .section-head {
             display: flex;
             align-items: baseline;
             justify-content: space-between;
-            margin: 10px 0 14px;
-            gap: 12px;
+            margin: 22px 0 12px;
         }
 
         .section-head h2 {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 800;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
         }
 
         .section-head span {
@@ -401,7 +356,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 14px;
-            margin-bottom: 42px;
+            margin-bottom: 32px;
         }
 
         @media (min-width: 720px) {
@@ -414,6 +369,7 @@
         .category-link {
             text-decoration: none;
             color: inherit;
+            display: block;
         }
 
         .category-link.hidden {
@@ -425,23 +381,17 @@
             border-radius: 20px;
             overflow: hidden;
             background: var(--surface-strong);
-            backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .category:hover {
-            transform: translateY(-4px);
-            border-color: rgba(253, 230, 138, 0.65);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
         }
 
         .category-media {
+            position: relative;
             width: 100%;
-            height: 128px;
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(14, 116, 144, 0.32));
+            height: 126px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(14, 116, 144, 0.35));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -455,109 +405,55 @@
             display: block;
         }
 
-        .category-placeholder {
-            font-size: 28px;
+        .category-emoji {
+            font-size: 30px;
         }
 
         .category-body {
-            padding: 13px 13px 14px;
+            padding: 12px 13px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            background: rgba(5, 15, 24, 0.78);
+            background: rgba(5, 15, 24, 0.9);
             flex: 1;
         }
 
         .category-name {
             font-size: 15px;
             font-weight: 800;
-            letter-spacing: 0.2px;
         }
 
         .category-arrow {
             color: var(--gold);
-            font-size: 15px;
             font-weight: 800;
         }
 
-        .steps-grid, .info-stack {
+        .info-stack {
             display: grid;
             gap: 12px;
-            margin-bottom: 42px;
+            margin-bottom: 28px;
         }
 
         @media (min-width: 720px) {
-            .steps-grid, .info-stack {
+            .info-stack {
                 grid-template-columns: repeat(3, 1fr);
             }
         }
 
-        .step-card, .info-card {
+        .info-card {
             background: var(--surface);
-            backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 20px;
+            padding: 18px;
         }
 
-        .step-num {
-            display: inline-flex;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            margin-bottom: 10px;
-        }
-
-        .step-card h3, .info-card h3 {
+        .info-card h3 {
             font-size: 16px;
-            font-weight: 800;
-            margin-bottom: 6px;
             color: var(--gold);
+            margin-bottom: 6px;
         }
 
-        .step-card p, .info-card p {
-            font-size: 13.5px;
-            line-height: 1.55;
-            color: var(--muted);
-        }
-
-        .faq-list {
-            display: grid;
-            gap: 10px;
-            margin-bottom: 42px;
-        }
-
-        .faq-item {
-            background: var(--surface);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .faq-item summary {
-            list-style: none;
-            cursor: pointer;
-            padding: 15px 18px;
-            font-size: 14.5px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .faq-item summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .faq-item p {
-            padding: 0 18px 16px;
+        .info-card p {
             font-size: 13.5px;
             line-height: 1.55;
             color: var(--muted);
@@ -565,24 +461,22 @@
 
         .cart {
             background: var(--surface-strong);
-            backdrop-filter: blur(16px);
             border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 22px;
-            margin-bottom: 28px;
+            border-radius: 22px;
+            padding: 20px;
         }
 
         .cart-title {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 800;
-            margin-bottom: 12px;
             color: var(--gold);
+            margin-bottom: 12px;
         }
 
         #cart {
             font-size: 14px;
             color: var(--muted);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             line-height: 1.6;
         }
 
@@ -590,7 +484,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 9px 0;
+            padding: 8px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             color: #fff;
         }
@@ -614,15 +508,7 @@
             font-weight: 800;
             cursor: pointer;
             background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            color: #ffffff;
-            box-shadow: 0 12px 26px rgba(234, 88, 12, 0.35);
-        }
-
-        .site-footer {
-            text-align: center;
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.72);
-            padding: 16px 0 6px;
+            color: #fff;
         }
 
         .sticky-bar {
@@ -631,7 +517,7 @@
             right: 0;
             bottom: 0;
             z-index: 40;
-            background: rgba(5, 15, 24, 0.84);
+            background: rgba(5, 15, 24, 0.9);
             backdrop-filter: blur(14px);
             border-top: 1px solid var(--border);
             padding: 10px 16px;
@@ -678,40 +564,246 @@
             </a>
 
             <div class="topbar-right">
-                <div class="lang-switch" aria-label="Language">
+                <div class="lang-switch">
                     <button class="lang-btn" data-lang="it" onclick="setLanguage('it')">IT</button>
                     <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
                     <button class="lang-btn" data-lang="es" onclick="setLanguage('es')">ES</button>
                     <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">DE</button>
                 </div>
-
                 <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Apri menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    <span></span><span></span><span></span>
                 </button>
             </div>
         </div>
     </header>
 
     <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-    <nav id="drawer" class="drawer" aria-label="Menu principale">
+    <nav id="drawer" class="drawer">
         <div class="drawer-head">
             <strong>SouthExcursionTnf</strong>
-            <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Chiudi menu">×</button>
+            <button class="drawer-close" onclick="toggleDrawer(false)">×</button>
         </div>
-        <a href="#escursioni" class="drawer-link" onclick="toggleDrawer(false)">
-            <span data-translate="categoriesTitle">Escursioni</span>
-            <span>→</span>
-        </a>
-        <a href="#come-funziona" class="drawer-link" onclick="toggleDrawer(false)">
-            <span data-translate="howTitle">Come funziona</span>
-            <span>→</span>
-        </a>
-        <a href="#chi-siamo" class="drawer-link" onclick="toggleDrawer(false)">
-            <span data-translate="menuAbout">Chi siamo</span>
-            <span>→</span>
-        </a>
-        <a href="#dove-siamo" class="drawer-link" onclick="toggleDrawer(false)">
-            <span data-translate="menuWhere">Dove siamo</span>
-            <span>→
+        <a href="#chi-siamo" class="drawer-link" onclick="toggleDrawer(false)"><span>Chi siamo</span><span>→</span></a>
+        <a href="#dove-siamo" class="drawer-link" onclick="toggleDrawer(false)"><span>Dove siamo</span><span>→</span></a>
+        <a href="#informazioni" class="drawer-link" onclick="toggleDrawer(false)"><span>Informazioni</span><span>→</span></a>
+        <a href="#prenotazioni" class="drawer-link" onclick="toggleDrawer(false)"><span>🛒 Prenotazioni</span><span>→</span></a>
+    </nav>
+
+    <main class="page">
+        <section class="hero">
+            <div class="hero-tag">Tenerife Sud • Esperienze selezionate</div>
+            <h1 data-translate="heroTitle">Le migliori escursioni del Sud di Tenerife</h1>
+            <p data-translate="heroDesc">Scegli una categoria, entra nella pagina dedicata e invia la tua richiesta su Telegram.</p>
+            <div class="hero-actions">
+                <a href="#escursioni" class="btn-primary">Esplora le categorie</a>
+                <a href="#prenotazioni" class="btn-secondary">Prenotazioni</a>
+            </div>
+        </section>
+
+        <section id="escursioni">
+            <div class="section-head">
+                <h2 data-translate="categoriesTitle">Categorie escursioni</h2>
+                <span>8 sezioni</span>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterCategories('all', this)">Tutte</button>
+                <button class="filter-btn" onclick="filterCategories('mare', this)">Mare</button>
+                <button class="filter-btn" onclick="filterCategories('motori', this)">Motori</button>
+                <button class="filter-btn" onclick="filterCategories('terra', this)">Terra &amp; Parchi</button>
+            </div>
+
+            <div class="grid-categories">
+                <a href="jetski.html" class="category-link" data-group="mare">
+                    <div class="category">
+                        <div class="category-media">
+                            <img src="jetski.jpg" alt="JetSki" class="category-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                            <span class="category-emoji" style="display:none;">🚤</span>
+                        </div>
+                        <div class="category-body"><span class="category-name">JetSki</span><span class="category-arrow">→</span></div>
+                    </div>
+                </a>
+
+                <a href="catamarano.html" class="category-link" data-group="mare">
+                    <div class="category">
+                        <div class="category-media">
+                            <img src="catamaraimmagieprofilo.webp" alt="Catamarano" class="category-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                            <span class="category-emoji" style="display:none;">⛵</span>
+                        </div>
+                        <div class="category-body"><span class="category-name">Catamarano</span><span class="category-arrow">→</span></div>
+                    </div>
+                </a>
+
+                <a href="barche.html" class="category-link" data-group="mare">
+                    <div class="category">
+                        <div class="category-media"><span class="category-emoji">🛥️</span></div>
+                        <div class="category-body"><span class="category-name">Barche</span><span class="category-arrow">→</span></div>
+                    </div>
+                </a>
+
+                <a href="quod.html" class="category-link" data-group="motori">
+                    <div class="category">
+                        <div class="category-media">
+                            <img src="quadimmagieprofilo.jpg" alt="Quod" class="category-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                            <span class="category-emoji" style="display:none;">🏍️</span>
+                        </div>
+                        <div class="category-body"><span class="category-name">Quod</span><span class="category-arrow">→</span></div>
+                    </div>
+                </a>
+
+                <a href="buggy.html" class="category-link" data-group="motori">
+                    <div class="category">
+                        <div class="category-media"><span class="category-emoji">🏜️</span></div>
+                        <div class="category-body"><span class="category-name">Buggy</span><span class="category-arrow">→</span></div>
+                    </div>
+                </a>
+
+                <a href="adventure.html" class="category-link" data-group="terra">
+                    <div class="category">
+                        <div class="category-media"><span class="category-emoji">🪂</span></div>
+                        <div class="category-body"><span class="category-name">Adventure</span><span class="category-arrow">→</span></div>
+                    </div>
+                </a>
+
+                <a href="teide.html" class="category-link" data-group="terra">
+                    <div class="category">
+                        <div class="category-media">
+                            <img src="Teidefotoprofilo.webp" alt="Teide" class="category-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                            <span class="category-emoji" style="display:none;">🌋</span>
+                        </div>
+                        <div class="category-body"><span class="category-name">Teide</span><span class="category-arrow">→</span></div>
+                    </div>
+                </a>
+
+                <a href="park-adventure.html" class="category-link" data-group="terra">
+                    <div class="category">
+                        <div class="category-media"><span class="category-emoji">🎢</span></div>
+                        <div class="category-body"><span class="category-name">Park Adventure</span><span class="category-arrow">→</span></div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="info-stack">
+            <article id="chi-siamo" class="info-card">
+                <h3>Chi siamo</h3>
+                <p>SouthExcursionTnf seleziona operatori locali verificati nel Sud di Tenerife per uscite in mare, motori, Teide e parchi.</p>
+            </article>
+            <article id="dove-siamo" class="info-card">
+                <h3>Dove siamo</h3>
+                <p>Partenze e punti di incontro tra Costa Adeje, Playa de las Américas e Los Cristianos.</p>
+            </article>
+            <article id="informazioni" class="info-card">
+                <h3>Informazioni</h3>
+                <p>Conferma rapida su Telegram. Per Quod e Buggy verifica i requisiti di patente prima dell'uscita.</p>
+            </article>
+        </section>
+
+        <section id="prenotazioni" class="cart">
+            <div class="cart-title" data-translate="cartTitle">🛒 Prenotazioni</div>
+            <div id="cart"><span data-translate="emptyCart">Nessuna escursione selezionata</span></div>
+            <button class="checkout" onclick="sendOrder()" data-translate="confirmOrder">📲 Richiedi prenotazione</button>
+        </section>
+    </main>
+
+    <div class="sticky-bar">
+        <div class="sticky-inner">
+            <div class="sticky-meta" id="stickyCount">0 escursioni</div>
+            <a href="#prenotazioni" class="sticky-cta">Vai alle prenotazioni</a>
+        </div>
+    </div>
+
+    <script>
+        (function loadBg() {
+            const files = ["bg-palme.jpg", "Bg-palme.jpg", "bg-palme.webp", "sfondo.jpg"];
+            const el = document.getElementById("bgPhoto");
+            let i = 0;
+            function next() {
+                if (i >= files.length) return;
+                const f = files[i++];
+                const img = new Image();
+                img.onload = () => { el.style.backgroundImage = "url('" + f + "')"; };
+                img.onerror = next;
+                img.src = f;
+            }
+            next();
+        })();
+
+        const translations = {
+            it: { heroTitle: "Le migliori escursioni del Sud di Tenerife", heroDesc: "Scegli una categoria, entra nella pagina dedicata e invia la tua richiesta su Telegram.", categoriesTitle: "Categorie escursioni", cartTitle: "🛒 Prenotazioni", emptyCart: "Nessuna escursione selezionata", confirmOrder: "📲 Richiedi prenotazione", emptyAlert: "Seleziona almeno un'escursione prima di inviare.", orderMessage: "Ciao SouthExcursionTnf, vorrei prenotare:", countLabel: "escursioni" },
+            en: { heroTitle: "The best excursions in South Tenerife", heroDesc: "Pick a category, open the detail page and send your request on Telegram.", categoriesTitle: "Excursion categories", cartTitle: "🛒 Bookings", emptyCart: "No excursion selected", confirmOrder: "📲 Request booking", emptyAlert: "Please select at least one excursion first.", orderMessage: "Hello SouthExcursionTnf, I would like to book:", countLabel: "excursions" },
+            es: { heroTitle: "Las mejores excursiones en el Sur de Tenerife", heroDesc: "Elige una categoría, abre la página y envía tu solicitud por Telegram.", categoriesTitle: "Categorías de excursiones", cartTitle: "🛒 Reservas", emptyCart: "Ninguna excursión seleccionada", confirmOrder: "📲 Solicitar reserva", emptyAlert: "Selecciona al menos una excursión primero.", orderMessage: "Hola SouthExcursionTnf, quisiera reservar:", countLabel: "excursiones" },
+            de: { heroTitle: "Die besten Ausflüge im Süden Teneriffas", heroDesc: "Kategorie wählen, Detailseite öffnen und per Telegram anfragen.", categoriesTitle: "Ausflugskategorien", cartTitle: "🛒 Buchungen", emptyCart: "Kein Ausflug ausgewählt", confirmOrder: "📲 Buchung anfragen", emptyAlert: "Bitte wähle zuerst mindestens einen Ausflug aus.", orderMessage: "Hallo SouthExcursionTnf, ich möchte buchen:", countLabel: "Ausflüge" }
+        };
+
+        function toggleDrawer(open) {
+            document.getElementById("drawer").classList.toggle("open", open);
+            document.getElementById("drawerBackdrop").classList.toggle("open", open);
+        }
+
+        function filterCategories(group, btn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.querySelectorAll(".category-link").forEach(card => {
+                card.classList.toggle("hidden", group !== "all" && card.getAttribute("data-group") !== group);
+            });
+        }
+
+        function getLanguage() {
+            const s = localStorage.getItem("language") || "it";
+            return translations[s] ? s : "it";
+        }
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            localStorage.setItem("language", lang);
+            translatePage();
+            showCart();
+        }
+
+        function translatePage() {
+            const lang = getLanguage(), t = translations[lang];
+            document.documentElement.lang = lang;
+            document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-lang") === lang));
+            document.querySelectorAll("[data-translate]").forEach(el => {
+                const k = el.getAttribute("data-translate");
+                if (t[k]) el.textContent = t[k];
+            });
+        }
+
+        function getCart() { return JSON.parse(localStorage.getItem("cart")) || []; }
+
+        function showCart() {
+            const cart = getCart(), t = translations[getLanguage()];
+            const box = document.getElementById("cart");
+            document.getElementById("stickyCount").textContent = cart.length + " " + t.countLabel;
+            if (!cart.length) { box.innerHTML = "<span>" + t.emptyCart + "</span>"; return; }
+            const grouped = {};
+            cart.forEach(item => grouped[item] = (grouped[item] || 0) + 1);
+            box.innerHTML = Object.keys(grouped).map(item =>
+                `<div class="cart-row"><span>• ${item} × ${grouped[item]}</span><button class="remove-btn" onclick="removeOneItem('${item.replace(/'/g, "\\'")}')">✕</button></div>`
+            ).join("");
+        }
+
+        function removeOneItem(item) {
+            const cart = getCart();
+            const i = cart.lastIndexOf(item);
+            if (i !== -1) cart.splice(i, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            showCart();
+        }
+
+        function sendOrder() {
+            const cart = getCart(), t = translations[getLanguage()];
+            if (!cart.length) { alert(t.emptyAlert); return; }
+            const grouped = {};
+            cart.forEach(item => grouped[item] = (grouped[item] || 0) + 1);
+            const lista = Object.keys(grouped).map(item => `${item} × ${grouped[item]}`).join("\n");
+            window.location.href = "https://t.me/wordex17?text=" + encodeURIComponent(`${t.orderMessage}\n\n${lista}`);
+        }
+
+        window.addEventListener("load", () => { translatePage(); showCart(); });
+        window.addEventListener("pageshow", () => { translatePage(); showCart(); });
+    </script>
+</body>
+</html>
