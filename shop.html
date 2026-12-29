@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SouthExcursionTnf — Escursioni</title>
-    <link rel="stylesheet" href="style.css">
+    <title>JetSki — SouthExcursionTnf</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         * {
             box-sizing: border-box;
@@ -38,13 +38,13 @@
             background: linear-gradient(
                 to bottom,
                 rgba(7, 25, 38, 0.55) 0%,
-                rgba(7, 25, 38, 0.78) 60%,
-                rgba(5, 15, 24, 0.92) 100%
+                rgba(7, 25, 38, 0.80) 60%,
+                rgba(5, 15, 24, 0.94) 100%
             );
             z-index: 1;
         }
 
-        .container, .cart {
+        .page {
             position: relative;
             z-index: 2;
             max-width: 520px;
@@ -52,7 +52,7 @@
         }
 
         .back-button {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .back-button a {
@@ -61,101 +61,128 @@
             gap: 10px;
             color: #ffffff;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 14px;
             background: rgba(255, 255, 255, 0.14);
             backdrop-filter: blur(10px);
-            padding: 8px 14px;
+            -webkit-backdrop-filter: blur(10px);
+            padding: 9px 15px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.24);
         }
 
-        .grid-categories {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .category-link {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .category {
-            min-height: 92px;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            display: flex;
+        .back-circle {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 16px 12px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-            transition: transform 0.18s ease, background 0.18s ease;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 15px;
+            line-height: 1;
         }
 
-        .category:active {
-            transform: scale(0.97);
-            background: rgba(255, 255, 255, 0.24);
-        }
-
-        .category-name {
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            color: #ffffff;
-        }
-
-        .cart {
-            background: rgba(7, 25, 38, 0.72);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+        .header-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 22px;
-            padding: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
         }
 
-        .cart-title {
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #fde68a;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .desc {
+            font-size: 14px;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .excursion-card {
+            background: rgba(7, 25, 38, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .excursion-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .excursion-title {
             font-size: 17px;
             font-weight: 700;
-            margin-bottom: 12px;
+        }
+
+        .excursion-price {
+            font-size: 17px;
+            font-weight: 800;
             color: #fde68a;
+            white-space: nowrap;
         }
 
-        #cart {
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.88);
-            margin-bottom: 16px;
-            line-height: 1.5;
+        .excursion-meta {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 14px;
         }
 
-        .checkout {
-            width: 100%;
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-add {
+            flex: 1;
             border: none;
-            border-radius: 16px;
-            padding: 15px 18px;
-            font-size: 16px;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
             color: #ffffff;
-            box-shadow: 0 10px 24px rgba(249, 115, 22, 0.38);
-            transition: transform 0.18s ease;
         }
 
-        .checkout:active {
-            transform: scale(0.98);
-        }
-
-        .remove-btn {
-            background: transparent;
-            border: none;
-            cursor: pointer;
+        .btn-remove {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            padding: 12px 14px;
             font-size: 14px;
-            margin-left: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .count-box {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #fde68a;
         }
     </style>
 </head>
@@ -163,226 +190,131 @@
     <div class="bg-photo" aria-hidden="true"></div>
     <div class="bg-overlay" aria-hidden="true"></div>
 
-    <div class="container">
+    <div class="page">
         <div class="back-button">
-            <a href="index.html">
+            <a href="shop.html">
                 <span class="back-circle">←</span>
-                <span class="back-label" data-translate="backHome">TORNA ALLA HOME</span>
+                <span data-translate="backShop">TORNA A SHOP</span>
             </a>
         </div>
 
-        <div class="grid-categories">
-            <a href="jetski.html" class="category-link">
-                <div class="category">
-                    <div class="category-name" data-translate="jetski">JetSki</div>
-                </div>
-            </a>
-
-            <a href="catamarano.html" class="category-link">
-                <div class="category">
-                    <div class="category-name" data-translate="catamarano">Catamarano</div>
-                </div>
-            </a>
-
-            <a href="barche.html" class="category-link">
-                <div class="category">
-                    <div class="category-name" data-translate="barche">Barche</div>
-                </div>
-            </a>
-
-            <a href="quod.html" class="category-link">
-                <div class="category">
-                    <div class="category-name" data-translate="quod">Quod</div>
-                </div>
-            </a>
-
-            <a href="buggy.html" class="category-link">
-                <div class="category">
-                    <div class="category-name" data-translate="buggy">Buggy</div>
-                </div>
-            </a>
-
-            <a href="adventure.html" class="category-link">
-                <div class="category">
-                    <div class="category-name" data-translate="adventure">Adventure</div>
-                </div>
-            </a>
-
-            <a href="teide.html" class="category-link">
-                <div class="category">
-                    <div class="category-name" data-translate="teide">Teide</div>
-                </div>
-            </a>
-
-            <a href="park-adventure.html" class="category-link">
-                <div class="category">
-                    <div class="category-name" data-translate="parkAdventure">Park Adventure</div>
-                </div>
-            </a>
+        <div class="header-card">
+            <div class="badge">SouthExcursionTnf</div>
+            <h1 id="categoryTitle">JetSki</h1>
+            <p class="desc" data-translate="categoryDesc">Scegli l'opzione che preferisci e aggiungila alle prenotazioni.</p>
         </div>
-    </div>
 
-    <div class="cart">
-        <div class="cart-title" data-translate="cartTitle">🛒 Prenotazioni</div>
-        <div id="cart">
-            <span data-translate="emptyCart">Nessuna escursione selezionata</span>
-        </div>
-        <button class="checkout" onclick="sendOrder()" data-translate="confirmOrder">
-            📲 Richiedi prenotazione
-        </button>
+        <div id="excursionsList"></div>
     </div>
 
     <script>
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.ready();
+            window.Telegram.WebApp.expand();
+            window.Telegram.WebApp.setHeaderColor('#071926');
+        }
+
+        // Cambia questi dati per ogni pagina (catamarano.html, barche.html, ecc.)
+        const excursions = [
+            { id: "JetSki 40 min", name: "JetSki 40 min", price: "€120", meta: "1-2 persone • Costa Sud" },
+            { id: "JetSki 1 ora", name: "JetSki 1 ora", price: "€160", meta: "1-2 persone • Costa Sud" }
+        ];
+
         const translations = {
             it: {
-                backHome: "TORNA ALLA HOME",
-                jetski: "JetSki",
-                catamarano: "Catamarano",
-                barche: "Barche",
-                quod: "Quod",
-                buggy: "Buggy",
-                adventure: "Adventure",
-                teide: "Teide",
-                parkAdventure: "Park Adventure",
-                cartTitle: "🛒 Prenotazioni",
-                emptyCart: "Nessuna escursione selezionata",
-                confirmOrder: "📲 Richiedi prenotazione",
-                emptyAlert: "Seleziona almeno un'escursione prima di inviare.",
-                orderMessage: "Ciao SouthExcursionTnf, vorrei prenotare:"
+                backShop: "TORNA A SHOP",
+                categoryDesc: "Scegli l'opzione che preferisci e aggiungila alle prenotazioni.",
+                add: "+ Aggiungi",
+                remove: "−",
+                inCart: "Nel carrello:"
             },
             en: {
-                backHome: "BACK TO HOME",
-                jetski: "JetSki",
-                catamarano: "Catamaran",
-                barche: "Boats",
-                quod: "Quod",
-                buggy: "Buggy",
-                adventure: "Adventure",
-                teide: "Teide",
-                parkAdventure: "Park Adventure",
-                cartTitle: "🛒 Bookings",
-                emptyCart: "No excursion selected",
-                confirmOrder: "📲 Request booking",
-                emptyAlert: "Please select at least one excursion first.",
-                orderMessage: "Hello SouthExcursionTnf, I would like to book:"
+                backShop: "BACK TO SHOP",
+                categoryDesc: "Choose your preferred option and add it to bookings.",
+                add: "+ Add",
+                remove: "−",
+                inCart: "In cart:"
             },
             es: {
-                backHome: "VOLVER AL INICIO",
-                jetski: "JetSki",
-                catamarano: "Catamarán",
-                barche: "Barcos",
-                quod: "Quod",
-                buggy: "Buggy",
-                adventure: "Adventure",
-                teide: "Teide",
-                parkAdventure: "Park Adventure",
-                cartTitle: "🛒 Reservas",
-                emptyCart: "Ninguna excursión seleccionada",
-                confirmOrder: "📲 Solicitar reserva",
-                emptyAlert: "Selecciona al menos una excursión primero.",
-                orderMessage: "Hola SouthExcursionTnf, quisiera reservar:"
+                backShop: "VOLVER A SHOP",
+                categoryDesc: "Elige la opción que prefieras y añádela a tus reservas.",
+                add: "+ Añadir",
+                remove: "−",
+                inCart: "En el carrito:"
             },
             de: {
-                backHome: "ZUR STARTSEITE",
-                jetski: "JetSki",
-                catamarano: "Katamaran",
-                barche: "Boote",
-                quod: "Quod",
-                buggy: "Buggy",
-                adventure: "Adventure",
-                teide: "Teide",
-                parkAdventure: "Park Adventure",
-                cartTitle: "🛒 Buchungen",
-                emptyCart: "Kein Ausflug ausgewählt",
-                confirmOrder: "📲 Buchung anfragen",
-                emptyAlert: "Bitte wähle zuerst mindestens einen Ausflug aus.",
-                orderMessage: "Hallo SouthExcursionTnf, ich möchte buchen:"
+                backShop: "ZURÜCK ZUM SHOP",
+                categoryDesc: "Wähle deine Option und füge sie den Buchungen hinzu.",
+                add: "+ Hinzufügen",
+                remove: "−",
+                inCart: "Im Warenkorb:"
             }
         };
 
-        function getLanguage() {
-            const saved = localStorage.getItem("language") || "it";
-            return translations[saved] ? saved : "it";
+        function getLang() {
+            const lang = localStorage.getItem("language") || "it";
+            return translations[lang] ? lang : "it";
         }
 
-        function translatePage() {
-            const language = getLanguage();
-            const texts = translations[language];
-            document.documentElement.lang = language;
-            document.querySelectorAll("[data-translate]").forEach(function(element) {
-                const key = element.getAttribute("data-translate");
-                if (texts[key]) {
-                    element.textContent = texts[key];
-                }
-            });
+        function getCart() {
+            return JSON.parse(localStorage.getItem("cart")) || [];
         }
 
-        let cart = [];
-
-        function syncStorage() {
-            cart = JSON.parse(localStorage.getItem("cart")) || [];
-        }
-
-        function getGroupedList(arr) {
-            const grouped = {};
-            arr.forEach(function(item) {
-                grouped[item] = (grouped[item] || 0) + 1;
-            });
-            return grouped;
-        }
-
-        function showCart() {
-            syncStorage();
-            const box = document.getElementById("cart");
-            if (cart.length === 0) {
-                box.innerHTML = '<span data-translate="emptyCart">' + translations[getLanguage()].emptyCart + '</span>';
-                return;
-            }
-
-            const grouped = getGroupedList(cart);
-            box.innerHTML = "";
-
-            Object.keys(grouped).forEach(function(item) {
-                box.innerHTML +=
-                    "• " + item + " × " + grouped[item] +
-                    ' <button class="remove-btn" onclick="removeOneItem(\'' + item.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
-            });
-        }
-
-        function removeOneItem(item) {
-            syncStorage();
-            const index = cart.lastIndexOf(item);
-            if (index !== -1) cart.splice(index, 1);
+        function saveCart(cart) {
             localStorage.setItem("cart", JSON.stringify(cart));
-            showCart();
         }
 
-        function sendOrder() {
-            syncStorage();
-            if (cart.length === 0) {
-                alert(translations[getLanguage()].emptyAlert);
-                return;
-            }
+        function addItem(itemName) {
+            const cart = getCart();
+            cart.push(itemName);
+            saveCart(cart);
+            render();
+        }
 
-            const grouped = getGroupedList(cart);
-            let lista = "";
-            Object.keys(grouped).forEach(function(item) {
-                lista += item + " × " + grouped[item] + "\n";
+        function removeItem(itemName) {
+            const cart = getCart();
+            const idx = cart.lastIndexOf(itemName);
+            if (idx !== -1) cart.splice(idx, 1);
+            saveCart(cart);
+            render();
+        }
+
+        function render() {
+            const lang = getLang();
+            const t = translations[lang];
+            const cart = getCart();
+
+            document.documentElement.lang = lang;
+            document.querySelectorAll("[data-translate]").forEach(el => {
+                const key = el.getAttribute("data-translate");
+                if (t[key]) el.textContent = t[key];
             });
 
-            const messaggio = translations[getLanguage()].orderMessage + "\n\n" + lista;
-            window.location.href = "https://t.me/wordex17?text=" + encodeURIComponent(messaggio);
+            const list = document.getElementById("excursionsList");
+            list.innerHTML = "";
+
+            excursions.forEach(item => {
+                const qty = cart.filter(x => x === item.name).length;
+                const card = document.createElement("div");
+                card.className = "excursion-card";
+                card.innerHTML = `
+                    <div class="excursion-top">
+                        <div class="excursion-title">${item.name}</div>
+                        <div class="excursion-price">${item.price}</div>
+                    </div>
+                    <div class="excursion-meta">${item.meta}</div>
+                    <div class="actions">
+                        <button class="btn-add" onclick="addItem('${item.name.replace(/'/g, "\\'")}')">${t.add}</button>
+                        <button class="btn-remove" onclick="removeItem('${item.name.replace(/'/g, "\\'")}')">${t.remove}</button>
+                    </div>
+                    ${qty > 0 ? `<div class="count-box">${t.inCart} ${qty}</div>` : ""}
+                `;
+                list.appendChild(card);
+            });
         }
 
-        window.addEventListener("load", function() {
-            translatePage();
-            showCart();
-        });
-
-        window.addEventListener("pageshow", function() {
-            translatePage();
-            showCart();
-        });
+        window.addEventListener("DOMContentLoaded", render);
+        window.addEventListener("pageshow", render);
     </script>
 </body>
 </html>
