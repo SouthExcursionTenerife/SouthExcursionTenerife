@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Oasis del Sur — Escursioni</title>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #ffffff;
+        }
+
+        /* SFONDO COPERTINA: gradiente caldo mare + tramonto */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 20px;
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(251, 146, 60, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(13, 148, 136, 0.45) 0%, transparent 50%),
+                linear-gradient(160deg, #0b2545 0%, #134074 45%, #0f766e 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Leggero velo luminoso / atmosfera */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            /* Se in futuro vuoi usare una foto vera di copertina, decommenta questa riga:
+            background: linear-gradient(to bottom, rgba(11, 37, 69, 0.35), rgba(11, 37, 69, 0.78)), url('copertina.jpg') center/cover no-repeat;
+            */
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .welcome {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* LOGO */
+        .logo-container {
+            width: 100%;
+            max-width: 220px;
+            height: 130px;
+            margin-bottom: 22px;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            padding: 8px;
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* BADGE PICCOLO */
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #fde68a;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        /* TITOLO E SOTTOTITOLO */
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .subtitle {
+            font-size: 15px;
+            line-height: 1.45;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 26px;
+            max-width: 320px;
+        }
+
+        /* GRIGLIA LINGUE EFFETTO VETRO */
+        .languages {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .language {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 16px;
+            padding: 13px 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .language:active {
+            transform: scale(0.96);
+        }
+
+        .language.selected {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0b2545;
+            border-color: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        /* PULSANTE PRINCIPALE TRAMONTO */
+        .enter {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 17px 20px;
+            border-radius: 18px;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 12px 28px rgba(249, 115, 22, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .enter:active {
+            transform: scale(0.98);
+            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome">
+        <!-- LOGO -->
+        <div class="logo-container">
+            <img src="IMG_9609.png" class="logo" alt="Oasis del Sur">
+        </div>
+
+        <!-- BADGE -->
+        <span class="badge" id="badgeText">Escursioni & Avventure</span>
+        
+        <!-- TESTO DI BENVENUTO -->
+        <h1 id="welcomeText">Benvenuto in Oasis del Sur</h1>
+        <p class="subtitle" id="subtitleText">Scopri le migliori esperienze tra mare, natura e tramonti indimenticabili.</p>
+        
+        <!-- LINGUE -->
+        <div class="languages">
+            <button type="button" class="language" data-lang="it" onclick="selectLanguage('it')">🇮🇹 Italiano</button>
+            <button type="button" class="language" data-lang="en" onclick="selectLanguage('en')">🇬🇧 English</button>
+            <button type="button" class="language" data-lang="es" onclick="selectLanguage('es')">🇪🇸 Español</button>
+            <button type="button" class="language" data-lang="de" onclick="selectLanguage('de')">🇩🇪 Deutsch</button>
+        </div>
+        
+        <!-- ENTRA -->
+        <a href="shop.html" class="enter" id="enterButton">SCOPRI LE ESCURSIONI →</a>
+    </div>
+
+    <script>
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.ready();
+            window.Telegram.WebApp.expand();
+            window.Telegram.WebApp.setHeaderColor('#0b2545');
+        }
+
+        const translations = {
+            it: {
+                badge: "Escursioni & Avventure",
+                welcome: "Benvenuto in Oasis del Sur",
+                subtitle: "Scopri le migliori esperienze tra mare, natura e tramonti indimenticabili.",
+                enter: "SCOPRI LE ESCURSIONI →"
+            },
+            en: {
+                badge: "Excursions & Adventures",
+                welcome: "Welcome to Oasis del Sur",
+                subtitle: "Discover the best experiences across sea, nature, and unforgettable sunsets.",
+                enter: "EXPLORE EXCURSIONS →"
+            },
+            es: {
+                badge: "Excursiones y Aventuras",
+                welcome: "Bienvenido a Oasis del Sur",
+                subtitle: "Descubre las mejores experiencias entre mar, naturaleza y atardeceres inolvidables.",
+                enter: "VER EXCURSIONES →"
+            },
+            de: {
+                badge: "Ausflüge & Abenteuer",
+                welcome: "Willkommen bei Oasis del Sur",
+                subtitle: "Entdecke die besten Erlebnisse zwischen Meer, Natur und unvergesslichen Sonnenuntergängen.",
+                enter: "AUSFLÜGE ENTDECKEN →"
+            }
+        };
+
+        function selectLanguage(language) {
+            localStorage.setItem("language", language);
+            document.documentElement.lang = language;
+            document.getElementById("badgeText").textContent = translations[language].badge;
+            document.getElementById("welcomeText").textContent = translations[language].welcome;
+            document.getElementById("subtitleText").textContent = translations[language].subtitle;
+            document.getElementById("enterButton").textContent = translations[language].enter;
+            
+            document.querySelectorAll(".language").forEach(btn => {
+                btn.classList.toggle("selected", btn.dataset.lang === language);
+            });
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const savedLanguage = localStorage.getItem("language") || "it";
+            selectLanguage(savedLanguage);
+        });
+    </script>
+</body>
+</html>
