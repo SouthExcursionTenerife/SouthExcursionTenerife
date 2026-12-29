@@ -226,6 +226,7 @@
 
             <a href="teide.html" class="category-link">
                 <div class="category">
+                    <img src="Teidefotoprofilo.webp" alt="Teide" class="category-img">
                     <div class="category-name" data-translate="teide">Teide</div>
                 </div>
             </a>
@@ -361,4 +362,44 @@
             Object.keys(grouped).forEach(function(item) {
                 box.innerHTML +=
                     "• " + item + " × " + grouped[item] +
-                    ' <button class="remove-btn" onclick="removeOneItem(\'' + item.replace(/'/g, "\\'") + '\')">
+                    ' <button class="remove-btn" onclick="removeOneItem(\'' + item.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+            });
+        }
+
+        function removeOneItem(item) {
+            syncStorage();
+            const index = cart.lastIndexOf(item);
+            if (index !== -1) cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            showCart();
+        }
+
+        function sendOrder() {
+            syncStorage();
+            if (cart.length === 0) {
+                alert(translations[getLanguage()].emptyAlert);
+                return;
+            }
+
+            const grouped = getGroupedList(cart);
+            let lista = "";
+            Object.keys(grouped).forEach(function(item) {
+                lista += item + " × " + grouped[item] + "\n";
+            });
+
+            const messaggio = translations[getLanguage()].orderMessage + "\n\n" + lista;
+            window.location.href = "https://t.me/wordex17?text=" + encodeURIComponent(messaggio);
+        }
+
+        window.addEventListener("load", function() {
+            translatePage();
+            showCart();
+        });
+
+        window.addEventListener("pageshow", function() {
+            translatePage();
+            showCart();
+        });
+    </script>
+</body>
+</html>
