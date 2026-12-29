@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SouthExcursionTnf — Escursioni</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #ffffff;
+            background: #071926;
+            padding: 20px 16px 40px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-photo {
+            position: fixed;
+            inset: 0;
+            background: url('bg-palme.jpg') center / cover no-repeat;
+            filter: blur(7px) saturate(1.15);
+            transform: scale(1.08);
+            z-index: 0;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(7, 25, 38, 0.55) 0%,
+                rgba(7, 25, 38, 0.78) 60%,
+                rgba(5, 15, 24, 0.92) 100%
+            );
+            z-index: 1;
+        }
+
+        .container, .cart {
+            position: relative;
+            z-index: 2;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .back-button {
+            margin-bottom: 18px;
+        }
+
+        .back-button a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .grid-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .category-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category {
+            min-height: 92px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px 12px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .category:active {
+            transform: scale(0.97);
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .category-name {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+        }
+
+        .cart {
+            background: rgba(7, 25, 38, 0.72);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            padding: 18px;
+        }
+
+        .cart-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fde68a;
+        }
+
+        #cart {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .checkout {
+            width: 100%;
+            border: none;
+            border-radius: 16px;
+            padding: 15px 18px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(249, 115, 22, 0.38);
+            transition: transform 0.18s ease;
+        }
+
+        .checkout:active {
+            transform: scale(0.98);
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-photo" aria-hidden="true"></div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="back-button">
+            <a href="index.html">
+                <span class="back-circle">←</span>
+                <span class="back-label" data-translate="backHome">TORNA ALLA HOME</span>
+            </a>
+        </div>
+
+        <div class="grid-categories">
+            <a href="jetski.html" class="category-link">
+                <div class="category">
+                    <div class="category-name" data-translate="jetski">JetSki</div>
+                </div>
+            </a>
+
+            <a href="catamarano.html" class="category-link">
+                <div class="category">
+                    <div class="category-name" data-translate="catamarano">Catamarano</div>
+                </div>
+            </a>
+
+            <a href="barche.html" class="category-link">
+                <div class="category">
+                    <div class="category-name" data-translate="barche">Barche</div>
+                </div>
+            </a>
+
+            <a href="quod.html" class="category-link">
+                <div class="category">
+                    <div class="category-name" data-translate="quod">Quod</div>
+                </div>
+            </a>
+
+            <a href="buggy.html" class="category-link">
+                <div class="category">
+                    <div class="category-name" data-translate="buggy">Buggy</div>
+                </div>
+            </a>
+
+            <a href="adventure.html" class="category-link">
+                <div class="category">
+                    <div class="category-name" data-translate="adventure">Adventure</div>
+                </div>
+            </a>
+
+            <a href="teide.html" class="category-link">
+                <div class="category">
+                    <div class="category-name" data-translate="teide">Teide</div>
+                </div>
+            </a>
+
+            <a href="park-adventure.html" class="category-link">
+                <div class="category">
+                    <div class="category-name" data-translate="parkAdventure">Park Adventure</div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="cart">
+        <div class="cart-title" data-translate="cartTitle">🛒 Prenotazioni</div>
+        <div id="cart">
+            <span data-translate="emptyCart">Nessuna escursione selezionata</span>
+        </div>
+        <button class="checkout" onclick="sendOrder()" data-translate="confirmOrder">
+            📲 Richiedi prenotazione
+        </button>
+    </div>
+
+    <script>
+        const translations = {
+            it: {
+                backHome: "TORNA ALLA HOME",
+                jetski: "JetSki",
+                catamarano: "Catamarano",
+                barche: "Barche",
+                quod: "Quod",
+                buggy: "Buggy",
+                adventure: "Adventure",
+                teide: "Teide",
+                parkAdventure: "Park Adventure",
+                cartTitle: "🛒 Prenotazioni",
+                emptyCart: "Nessuna escursione selezionata",
+                confirmOrder: "📲 Richiedi prenotazione",
+                emptyAlert: "Seleziona almeno un'escursione prima di inviare.",
+                orderMessage: "Ciao SouthExcursionTnf, vorrei prenotare:"
+            },
+            en: {
+                backHome: "BACK TO HOME",
+                jetski: "JetSki",
+                catamarano: "Catamaran",
+                barche: "Boats",
+                quod: "Quod",
+                buggy: "Buggy",
+                adventure: "Adventure",
+                teide: "Teide",
+                parkAdventure: "Park Adventure",
+                cartTitle: "🛒 Bookings",
+                emptyCart: "No excursion selected",
+                confirmOrder: "📲 Request booking",
+                emptyAlert: "Please select at least one excursion first.",
+                orderMessage: "Hello SouthExcursionTnf, I would like to book:"
+            },
+            es: {
+                backHome: "VOLVER AL INICIO",
+                jetski: "JetSki",
+                catamarano: "Catamarán",
+                barche: "Barcos",
+                quod: "Quod",
+                buggy: "Buggy",
+                adventure: "Adventure",
+                teide: "Teide",
+                parkAdventure: "Park Adventure",
+                cartTitle: "🛒 Reservas",
+                emptyCart: "Ninguna excursión seleccionada",
+                confirmOrder: "📲 Solicitar reserva",
+                emptyAlert: "Selecciona al menos una excursión primero.",
+                orderMessage: "Hola SouthExcursionTnf, quisiera reservar:"
+            },
+            de: {
+                backHome: "ZUR STARTSEITE",
+                jetski: "JetSki",
+                catamarano: "Katamaran",
+                barche: "Boote",
+                quod: "Quod",
+                buggy: "Buggy",
+                adventure: "Adventure",
+                teide: "Teide",
+                parkAdventure: "Park Adventure",
+                cartTitle: "🛒 Buchungen",
+                emptyCart: "Kein Ausflug ausgewählt",
+                confirmOrder: "📲 Buchung anfragen",
+                emptyAlert: "Bitte wähle zuerst mindestens einen Ausflug aus.",
+                orderMessage: "Hallo SouthExcursionTnf, ich möchte buchen:"
+            }
+        };
+
+        function getLanguage() {
+            const saved = localStorage.getItem("language") || "it";
+            return translations[saved] ? saved : "it";
+        }
+
+        function translatePage() {
+            const language = getLanguage();
+            const texts = translations[language];
+            document.documentElement.lang = language;
+            document.querySelectorAll("[data-translate]").forEach(function(element) {
+                const key = element.getAttribute("data-translate");
+                if (texts[key]) {
+                    element.textContent = texts[key];
+                }
+            });
+        }
+
+        let cart = [];
+
+        function syncStorage() {
+            cart = JSON.parse(localStorage.getItem("cart")) || [];
+        }
+
+        function getGroupedList(arr) {
+            const grouped = {};
+            arr.forEach(function(item) {
+                grouped[item] = (grouped[item] || 0) + 1;
+            });
+            return grouped;
+        }
+
+        function showCart() {
+            syncStorage();
+            const box = document.getElementById("cart");
+            if (cart.length === 0) {
+                box.innerHTML = '<span data-translate="emptyCart">' + translations[getLanguage()].emptyCart + '</span>';
+                return;
+            }
+
+            const grouped = getGroupedList(cart);
+            box.innerHTML = "";
+
+            Object.keys(grouped).forEach(function(item) {
+                box.innerHTML +=
+                    "• " + item + " × " + grouped[item] +
+                    ' <button class="remove-btn" onclick="removeOneItem(\'' + item.replace(/'/g, "\\'") + '\')">❌</button><br><br>';
+            });
+        }
+
+        function removeOneItem(item) {
+            syncStorage();
+            const index = cart.lastIndexOf(item);
+            if (index !== -1) cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            showCart();
+        }
+
+        function sendOrder() {
+            syncStorage();
+            if (cart.length === 0) {
+                alert(translations[getLanguage()].emptyAlert);
+                return;
+            }
+
+            const grouped = getGroupedList(cart);
+            let lista = "";
+            Object.keys(grouped).forEach(function(item) {
+                lista += item + " × " + grouped[item] + "\n";
+            });
+
+            const messaggio = translations[getLanguage()].orderMessage + "\n\n" + lista;
+            window.location.href = "https://t.me/wordex17?text=" + encodeURIComponent(messaggio);
+        }
+
+        window.addEventListener("load", function() {
+            translatePage();
+            showCart();
+        });
+
+        window.addEventListener("pageshow", function() {
+            translatePage();
+            showCart();
+        });
+    </script>
+</body>
+</html>
